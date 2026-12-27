@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import type { ProfileData, RouteId } from '../types';
 
@@ -12,7 +12,6 @@ export function Sidebar({ profile, onNavigate }: SidebarProps) {
   const { lang } = usePortfolio();
   const [timeStr, setTimeStr] = useState('--:--:--');
   const [dateStr, setDateStr] = useState('');
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     const locale = lang === 'fr' ? 'fr-FR' : 'en-GB';
@@ -46,16 +45,6 @@ export function Sidebar({ profile, onNavigate }: SidebarProps) {
       document.removeEventListener('visibilitychange', updateClock);
     };
   }, [profile.timezone, lang]);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.socials.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 1600);
-    } catch {
-      window.location.href = `mailto:${profile.socials.email}`;
-    }
-  };
 
   return (
     <aside
@@ -114,29 +103,18 @@ export function Sidebar({ profile, onNavigate }: SidebarProps) {
               </a>
             </li>
             <li>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                data-tooltip={
-                  copiedEmail
-                    ? lang === 'fr'
-                      ? 'Email copié !'
-                      : 'Email copied!'
-                    : profile.socials.email
-                }
+              <a
+                href={`mailto:${profile.socials.email}`}
+                data-tooltip={profile.socials.email}
                 aria-label={
                   lang === 'fr'
-                    ? `Copier l'adresse email ${profile.socials.email}`
-                    : `Copy email address ${profile.socials.email}`
+                    ? `Envoyer un email à ${profile.socials.email}`
+                    : `Send an email to ${profile.socials.email}`
                 }
-                className="w-full flex justify-center items-center py-2 rounded hover:bg-surface0/60 hover:text-green transition-colors cursor-pointer"
+                className="w-full flex justify-center items-center py-2 rounded hover:bg-surface0/60 hover:text-green transition-colors"
               >
-                {copiedEmail ? (
-                  <Check className="size-5 text-green" aria-hidden="true" />
-                ) : (
-                  <Mail className="size-5" aria-hidden="true" />
-                )}
-              </button>
+                <Mail className="size-5" aria-hidden="true" />
+              </a>
             </li>
           </ul>
         </section>

@@ -58,7 +58,7 @@ function PortfolioShell() {
       <ThemeToggle />
 
       {/* Top banner header */}
-      <header className="w-full max-w-4xl pt-12 pb-2 flex flex-col items-center text-center">
+      <header className="w-full max-w-5xl pt-12 pb-2 flex flex-col items-center text-center">
         <a
           href="/"
           onClick={(e) => {
@@ -74,7 +74,7 @@ function PortfolioShell() {
       </header>
 
       {/* Main 2-column layout */}
-      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-5 gap-6 py-8">
+      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 py-8">
         <div className="lg:col-span-1">
           <Sidebar profile={profile} onNavigate={navigate} />
         </div>
