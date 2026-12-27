@@ -130,62 +130,7 @@ export const DEFAULT_SEED = {
         type: 'education'
       }
     ],
-    projects: [
-      {
-        id: 'repo-next-portfolio',
-        name: 'next_portfolio',
-        description: {
-          fr: 'Mon Portfolio fait avec NextJS.',
-          en: 'My personal portfolio built with Next.js and Nodemailer.'
-        },
-        sourceUrl: 'https://github.com/SebastienMnd/next_portfolio',
-        websiteUrl: 'https://portfolio-sebastien-mnds-projects.vercel.app',
-        language: 'JavaScript',
-        stars: 0,
-        year: 2024,
-        topics: ['nextjs', 'react', 'tailwindcss', 'nodemailer']
-      },
-      {
-        id: 'repo-todo-list',
-        name: 'ToDo-List',
-        description: {
-          fr: 'Une ToDo List faite avec React',
-          en: 'A full-stack ToDo List application built with React, Next.js, and Prisma.'
-        },
-        sourceUrl: 'https://github.com/SebastienMnd/ToDo-List',
-        language: 'JavaScript',
-        stars: 0,
-        year: 2024,
-        topics: ['react', 'nextjs', 'prisma', 'tailwindcss']
-      },
-      {
-        id: 'repo-weathery',
-        name: 'weathery',
-        description: {
-          fr: 'Consultation de la météo par ville.',
-          en: 'City weather lookup dashboard with interactive Recharts visualizations.'
-        },
-        sourceUrl: 'https://github.com/SebastienMnd/weathery',
-        language: 'JavaScript',
-        stars: 0,
-        year: 2024,
-        topics: ['nextjs', 'react', 'recharts', 'tailwindcss']
-      },
-      {
-        id: 'repo-profile-config',
-        name: 'SebastienMnd',
-        description: {
-          fr: 'Fichiers de configuration de mon profil GitHub.',
-          en: 'Configuration files for my GitHub profile.'
-        },
-        sourceUrl: 'https://github.com/SebastienMnd/SebastienMnd',
-        websiteUrl: 'https://github.com/SebastienMnd',
-        language: 'Markdown',
-        stars: 0,
-        year: 2022,
-        topics: ['config', 'github-config']
-      }
-    ]
+    projects: []
   },
   articles: [
     {

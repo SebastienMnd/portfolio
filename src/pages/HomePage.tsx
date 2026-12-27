@@ -18,7 +18,8 @@ const LANGUAGE_COLORS: Record<string, string> = {
 export function HomePage() {
   const {
     state: { profile },
-    lang
+    lang,
+    loading
   } = usePortfolio();
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
@@ -223,7 +224,12 @@ export function HomePage() {
       )}
 
       {/* Projects grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {loading && filteredProjects.length === 0 ? (
+        <p className="text-center font-mono text-xs text-subtext0 py-6">
+          {lang === 'fr' ? 'Chargement des dépôts GitHub...' : 'Loading GitHub repositories...'}
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredProjects.map((project) => (
           <article
             key={project.id}
@@ -305,6 +311,7 @@ export function HomePage() {
           </article>
         ))}
       </div>
+      )}
     </div>
   );
 }
