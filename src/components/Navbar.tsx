@@ -7,9 +7,9 @@ interface NavbarProps {
   onNavigate: (route: RouteId) => void;
 }
 
-const SPA_ITEMS: { id: 'home' | 'texts'; label: string; href: string }[] = [
+const SPA_ITEMS: { id: 'home' | 'thoughts'; label: string; href: string }[] = [
   { id: 'home', label: 'home', href: '/' },
-  { id: 'texts', label: 'texts', href: '/texts' }
+  { id: 'thoughts', label: 'thoughts', href: '/thoughts' }
 ];
 
 export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
@@ -61,7 +61,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
           className="relative z-20 font-medium text-sm text-center px-5 py-1.5 rounded text-text hover:bg-surface0/50 hover:text-peach transition-colors inline-flex items-center justify-center gap-1.5"
         >
           <FileText className="size-3.5" aria-hidden="true" />
-          <span>cv</span>
+          <span>resume</span>
         </a>
       </div>
     </nav>

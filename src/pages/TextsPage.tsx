@@ -53,7 +53,7 @@ export function TextsPage() {
     <div className="pt-2 pb-4">
       {/* razv.xyz/mblog inspired minimal header — no admin link exposed */}
       <div className="text-center mb-8 pb-6 border-b border-dashed border-surface1">
-        <h1 className="text-4xl font-extrabold tracking-tight text-text">texts</h1>
+        <h1 className="text-4xl font-extrabold tracking-tight text-text">thoughts</h1>
         <p className="text-sm text-subtext0 font-mono mt-1.5">
           {lang === 'fr'
             ? "notes courtes, retours d'expérience & réflexions tech"

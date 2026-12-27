@@ -277,7 +277,7 @@ if (fs.existsSync(DIST_DIR)) {
   app.use(express.static(DIST_DIR));
 
   // SPA routing for known client routes; real HTTP 404 for unknown routes
-  const KNOWN_ROUTES = new Set(['/', '/texts', '/admin']);
+  const KNOWN_ROUTES = new Set(['/', '/thoughts', '/admin']);
   app.use((req, res, next) => {
     if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
     const cleanPath = req.path.replace(/\/+$/, '') || '/';

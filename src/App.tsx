@@ -11,7 +11,7 @@ import type { RouteId } from './types';
 function resolveRoute(pathname: string): RouteId | '404' {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/') return 'home';
-  if (clean === '/texts') return 'texts';
+  if (clean === '/thoughts') return 'thoughts';
   if (clean === '/admin') return 'admin';
   return '404';
 }
@@ -32,7 +32,7 @@ function PortfolioShell() {
   useEffect(() => {
     const titles: Record<RouteId | '404', string> = {
       home: `${profile.name} — ${profile.domain}`,
-      texts: `Texts — ${profile.name}`,
+      thoughts: `Thoughts — ${profile.name}`,
       admin: `Admin — ${profile.name}`,
       '404': lang === 'fr' ? '404 — Page introuvable' : '404 — Not found'
     };
@@ -84,7 +84,7 @@ function PortfolioShell() {
 
           <main className="mt-2 flex-1">
             {route === 'home' && <HomePage />}
-            {route === 'texts' && <TextsPage />}
+            {route === 'thoughts' && <TextsPage />}
             {route === 'admin' && <AdminPage />}
             {route === '404' && (
               <section className="panel-card font-mono flex flex-col justify-center items-center py-20 text-center">

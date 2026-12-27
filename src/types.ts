@@ -1,4 +1,4 @@
-export type RouteId = 'home' | 'texts' | 'admin';
+export type RouteId = 'home' | 'thoughts' | 'admin';
 export type Lang = 'fr' | 'en';
 
 export interface LocalizedText {

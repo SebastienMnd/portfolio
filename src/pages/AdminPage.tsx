@@ -458,7 +458,7 @@ export function AdminPage() {
                   : 'bg-mantle text-subtext0 hover:text-text border border-surface0'
               }`}
             >
-              Articles ({state.articles.length})
+              Thoughts ({state.articles.length})
             </button>
             <button
               type="button"
@@ -573,7 +573,7 @@ export function AdminPage() {
                     }
                     className="accent-peach size-4"
                   />
-                  {lang === 'fr' ? 'Publié sur /texts' : 'Published on /texts'}
+                  {lang === 'fr' ? 'Publié sur /thoughts' : 'Published on /thoughts'}
                 </label>
               </div>
 
