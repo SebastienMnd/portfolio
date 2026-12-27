@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sébastien Mandé — portfolio.sebastienmnd.dev</title>
+    <meta
+      name="description"
+      content="Portfolio de Sébastien Mandé — Développeur web et technicien support informatique (DUT Informatique). Projets GitHub, parcours et articles."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://portfolio.sebastienmnd.dev/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio.sebastienmnd.dev/" />
+    <meta property="og:title" content="Sébastien Mandé — Portfolio" />
+    <meta
+      property="og:description"
+      content="Développeur web & technicien support informatique — Projets React/Next.js et articles."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sébastien Mandé — Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Développeur web & technicien support informatique — Projets React/Next.js et articles."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sébastien Mandé",
+        "alternateName": "SebastienMnd",
+        "url": "https://portfolio.sebastienmnd.dev",
+        "email": "mailto:sebastien.mande@outlook.fr",
+        "jobTitle": "Technicien support technique & Développeur Web",
+        "sameAs": [
+          "https://github.com/SebastienMnd",
+          "https://www.linkedin.com/in/sebastien-mande/"
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('portfolio_theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'dark';
+          document.documentElement.dataset.theme = theme;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base text-text antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

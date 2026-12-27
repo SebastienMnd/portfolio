@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Mode — Aube Bleutée (Sober Cool Daylight) */
+  --color-peach: #2563eb;       /* Primary celestial cobalt accent */
+  --color-lavender: #4f46e5;    /* Moonlight indigo */
+  --color-blue: #0284c7;        /* Sky blue */
+  --color-sapphire: #0369a1;
+  --color-teal: #0d9488;
+  --color-green: #16a34a;       /* Status online */
+  --color-yellow: #ca8a04;      /* Starlight gold */
+  --color-red: #dc2626;
+  --color-text: #0f1c35;
+  --color-subtext1: #334566;
+  --color-subtext0: #526587;
+  --color-overlay2: #647696;
+  --color-overlay1: #7b8ca8;
+  --color-overlay0: #94a3bd;
+  --color-surface2: #b8c6dc;
+  --color-surface1: #cdd8ea;
+  --color-surface0: #dce5f3;
+  --color-base: #f2f6fc;
+  --color-mantle: #e7effa;
+  --color-crust: #f8fbff;
+
+  --color-base-darker: #ffffff;
+  --color-peach-darker: #dbeafe;
+}
+
+html[data-theme="dark"] {
+  /* Dark Mode — Nuit Étoilée (Sober Midnight & Starlight) */
+  --color-peach: #7dd3fc;       /* Primary starlight sky-blue accent */
+  --color-lavender: #a5b4fc;    /* Soft moonlight periwinkle */
+  --color-blue: #60a5fa;        /* Deep sky blue */
+  --color-sapphire: #38bdf8;
+  --color-teal: #5eead4;
+  --color-green: #6ee7b7;       /* Aurora mint online status */
+  --color-yellow: #fde68a;      /* Warm starlight gold */
+  --color-red: #fca5a5;
+  --color-text: #e2e8f6;
+  --color-subtext1: #b8c7e0;
+  --color-subtext0: #8fa3c4;
+  --color-overlay2: #758bb0;
+  --color-overlay1: #5c7399;
+  --color-overlay0: #465b7d;
+  --color-surface2: #344766;
+  --color-surface1: #253552;
+  --color-surface0: #1b2842;
+  --color-base: #0b1120;
+  --color-mantle: #0e1629;
+  --color-crust: #070c17;
+
+  --color-base-darker: #10192e;
+  --color-peach-darker: #162a47;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Sober starry night backdrop in dark mode, soft cool sky wash in light mode */
+body {
+  background-color: var(--color-base);
+  color: var(--color-text);
+  position: relative;
+  min-height: 100vh;
+}
+
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(226, 232, 246, 0.55) 0, transparent 100%),
+    radial-gradient(1.2px 1.2px at 28% 8%, rgba(125, 211, 252, 0.5) 0, transparent 100%),
+    radial-gradient(1px 1px at 44% 24%, rgba(253, 230, 138, 0.45) 0, transparent 100%),
+    radial-gradient(1px 1px at 67% 11%, rgba(226, 232, 246, 0.45) 0, transparent 100%),
+    radial-gradient(1.3px 1.3px at 82% 20%, rgba(165, 180, 252, 0.5) 0, transparent 100%),
+    radial-gradient(1px 1px at 91% 38%, rgba(226, 232, 246, 0.35) 0, transparent 100%),
+    radial-gradient(1px 1px at 7% 52%, rgba(125, 211, 252, 0.35) 0, transparent 100%),
+    radial-gradient(1px 1px at 74% 64%, rgba(226, 232, 246, 0.3) 0, transparent 100%),
+    radial-gradient(1.2px 1.2px at 19% 79%, rgba(253, 230, 138, 0.35) 0, transparent 100%),
+    radial-gradient(1px 1px at 88% 84%, rgba(125, 211, 252, 0.35) 0, transparent 100%),
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 70%);
+  background-attachment: fixed;
+}
+
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(37, 99, 235, 0.08), transparent 70%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background-color: var(--color-peach);
+  color: var(--color-crust);
+}
+
+/* Signature tab-labeled card (valid HTML5) */
+.panel-card {
+  @apply bg-base-darker/95 p-4 rounded-lg relative border border-surface0 shadow-md backdrop-blur-xs;
+}
+
+.panel-card.has-tab {
+  @apply rounded-tl-none mt-6;
+}
+
+.panel-card.side {
+  @apply w-full lg:w-44 font-mono py-2.5;
+}
+
+.panel-tab {
+  @apply bg-base-darker absolute -left-[1px] bottom-full px-2.5 py-0.5 text-overlay2 font-medium text-xs rounded-t-md border border-surface0 border-b-0 font-sans select-none leading-tight;
+}
+
+.panel-tab::before {
+  content: "";
+  @apply absolute left-full bottom-0 w-1.5 h-1.5 z-10 bg-surface0;
+  clip-path: path("M 0,0 V 6 H 6 V 5 C 4.4222222,5 3.2053914,4.4905476 2.3574219,3.6425781 1.5094524,2.7946086 1,1.5777778 1,0 Z");
+}
+
+.panel-tab::after {
+  content: "";
+  @apply absolute left-full bottom-0 w-1.5 h-1.5 z-20 bg-base-darker;
+  clip-path: path("M 0,0 V 6 H 6 C 2.4,6 0,3.6 0,0 Z");
+}
+
+.inline-link {
+  @apply text-peach underline decoration-peach/70 underline-offset-2 transition-colors hover:bg-peach hover:text-crust rounded-[2px] px-0.5;
+}
+
+/* CSS Tooltips */
+[data-tooltip] {
+  @apply relative;
+}
+
+[data-tooltip]::before {
+  content: "";
+  @apply absolute left-1/2 -translate-x-1/2 top-full size-0 border-4 border-transparent border-b-peach opacity-0 scale-75 transition-all duration-150 ease-out origin-bottom pointer-events-none z-50;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  @apply absolute left-1/2 -translate-x-1/2 top-full mt-2 px-2 py-0.5 bg-peach-darker border border-peach rounded-md text-peach font-medium text-xs opacity-0 scale-75 transition-all duration-150 ease-out origin-top shadow-md whitespace-nowrap select-none pointer-events-none z-50 font-sans;
+}
+
+[data-tooltip]:hover::before,
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::before,
+[data-tooltip]:focus-visible::after {
+  @apply opacity-100 scale-100;
+}
+
+/* Micro-blog (razv.xyz/mblog inspired) feed styles */
+.mblog-feed article {
+  scroll-margin-top: 2rem;
+}
+
+.mblog-feed article + article {
+  border-top: 1px dashed var(--color-surface1);
+  padding-top: 2.25rem;
+  margin-top: 2.25rem;
+}
+
+.mblog-prose p {
+  margin-bottom: 1.05rem;
+  line-height: 1.7;
+}
+
+.mblog-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.mblog-prose blockquote {
+  position: relative;
+  padding: 0.25rem 0 0.25rem 2.25rem;
+  margin: 1.25rem 0;
+  color: var(--color-subtext1);
+  font-style: italic;
+}
+
+.mblog-prose blockquote::before {
+  content: "“";
+  position: absolute;
+  left: 0.1rem;
+  top: -0.45rem;
+  font-size: 3.1rem;
+  line-height: 1;
+  color: var(--color-overlay1);
+  font-family: Georgia, serif;
+}
+
+.mblog-prose pre {
+  overflow-x: auto;
+  padding: 0.85rem 1rem;
+  margin: 1.15rem 0;
+  border-radius: 0.5rem;
+  background-color: var(--color-mantle);
+  border: 1px solid var(--color-surface0);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.mblog-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--color-surface0);
+  color: var(--color-peach);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+}
+
+/* Native dialog backdrop */
+dialog::backdrop {
+  background: rgba(7, 12, 23, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+/* View Transition circular theme toggle */
+::view-transition-new(root) {
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="40" cy="0" r="20" fill="white"/></svg>') right top / 0 no-repeat;
+  animation: theme-reveal 0.85s ease-out both;
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+@keyframes theme-reveal {
+  to {
+    mask-size: 250vmax;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

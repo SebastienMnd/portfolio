@@ -1,0 +1,15 @@
+[Unit]
+Description=Portfolio Sebastien Mande (Express + PostgreSQL)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/portfolio
+EnvironmentFile=/opt/portfolio/.env
+ExecStart=/usr/bin/node /opt/portfolio/server/index.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

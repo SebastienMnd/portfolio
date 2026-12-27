@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+server/data/fallback-store.json
+*.tsbuildinfo
+*.log
