@@ -44,10 +44,10 @@ export function HomePage() {
   return (
     <div className="space-y-6">
       {/* About section */}
-      <section className="panel-card has-tab text-[0.95rem] space-y-3">
-        <span className="panel-tab" aria-hidden="true">
+      <section className="panel-card has-tab text-[0.95rem] space-y-3" aria-labelledby="section-about">
+        <h2 id="section-about" className="panel-tab">
           {lang === 'fr' ? 'à propos' : 'about'}
-        </span>
+        </h2>
 
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="text-xl font-bold text-text">
@@ -82,11 +82,10 @@ export function HomePage() {
       </section>
 
       {/* Tools section */}
-      <section className="panel-card has-tab">
-        <span className="panel-tab" aria-hidden="true">
+      <section className="panel-card has-tab" aria-labelledby="section-tools">
+        <h2 id="section-tools" className="panel-tab">
           {lang === 'fr' ? 'outils' : 'tools'}
-        </span>
-        <h2 className="sr-only">{lang === 'fr' ? 'Langages et frameworks' : 'Languages and frameworks'}</h2>
+        </h2>
 
         <div className="flex items-center gap-2 text-overlay1 text-xs font-medium uppercase tracking-wider mb-2.5">
           <hr className="w-4 border-surface0" />
@@ -130,12 +129,9 @@ export function HomePage() {
 
       {/* Parcours / CV section */}
       {profile.experiences.length > 0 && (
-        <section className="panel-card has-tab">
-          <span className="panel-tab" aria-hidden="true">
+        <section className="panel-card has-tab" aria-labelledby="section-parcours">
+          <h2 id="section-parcours" className="panel-tab">
             {lang === 'fr' ? 'parcours' : 'experience'}
-          </span>
-          <h2 className="sr-only">
-            {lang === 'fr' ? 'Expériences professionnelles et formation' : 'Experience and education'}
           </h2>
 
           <ol className="space-y-3.5">
@@ -196,6 +192,7 @@ export function HomePage() {
         >
           <button
             type="button"
+            aria-pressed={selectedTag === null}
             onClick={() => setSelectedTag(null)}
             className={`text-xs font-mono px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
               selectedTag === null
@@ -209,6 +206,7 @@ export function HomePage() {
             <button
               key={tag}
               type="button"
+              aria-pressed={selectedTag === tag}
               onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
               className={`text-xs font-mono px-2.5 py-1 rounded-md border transition-colors inline-flex items-center gap-1 cursor-pointer ${
                 selectedTag === tag

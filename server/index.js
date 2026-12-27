@@ -39,32 +39,66 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '2mb' }));
 
-// Security headers
-app.use((_req, res, next) => {
+// Strict security headers (CSP, Anti-Clickjacking, COOP/CORP, nosniff)
+app.use((req, res, next) => {
+  const isCvOrAdmin = req.path.startsWith('/api/cv') || req.path === '/admin';
+  const frameAncestors = isCvOrAdmin ? "'self'" : "'none'";
+
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "script-src 'self'",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com",
+      "img-src 'self' https://avatars.githubusercontent.com data:",
+      "connect-src 'self' https://api.github.com",
+      "frame-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      `frame-ancestors ${frameAncestors}`
+    ].join('; ')
+  );
+  res.setHeader('X-Frame-Options', isCvOrAdmin ? 'SAMEORIGIN' : 'DENY');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
   next();
 });
 
-// Simple in-memory rate-limit on login endpoint (max 10 attempts / 15 min per IP)
-const loginAttempts = new Map();
-function loginRateLimit(req, res, next) {
-  const ip = req.ip || req.socket.remoteAddress || 'unknown';
-  const now = Date.now();
-  const windowMs = 15 * 60 * 1000;
-  const entry = loginAttempts.get(ip) || { count: 0, resetAt: now + windowMs };
-  if (now > entry.resetAt) {
-    entry.count = 0;
-    entry.resetAt = now + windowMs;
-  }
-  entry.count += 1;
-  loginAttempts.set(ip, entry);
-  if (entry.count > 10) {
-    return res.status(429).json({ error: 'Trop de tentatives. Réessayez dans quelques minutes.' });
-  }
+// Never cache authenticated or auth-check endpoints
+app.use(['/api/auth', '/api/admin'], (_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Vary', 'Cookie');
   next();
+});
+
+// Simple in-memory rate-limit helper
+function createRateLimit(maxHits, windowMs) {
+  const store = new Map();
+  return (req, res, next) => {
+    const ip = req.ip || req.socket.remoteAddress || 'unknown';
+    const now = Date.now();
+    const entry = store.get(ip) || { count: 0, resetAt: now + windowMs };
+    if (now > entry.resetAt) {
+      entry.count = 0;
+      entry.resetAt = now + windowMs;
+    }
+    entry.count += 1;
+    store.set(ip, entry);
+    if (entry.count > maxHits) {
+      return res.status(429).json({ error: 'Trop de requêtes. Réessayez dans quelques minutes.' });
+    }
+    next();
+  };
 }
+
+const loginRateLimit = createRateLimit(10, 15 * 60 * 1000);
+const cvRateLimit = createRateLimit(30, 10 * 60 * 1000);
 
 // Multer memory upload for CV PDF (validated by %PDF- magic bytes)
 const upload = multer({
@@ -73,10 +107,39 @@ const upload = multer({
 });
 
 // --- PUBLIC API ---
+app.get('/sitemap.xml', async (_req, res) => {
+  try {
+    const data = await getPortfolioData(false);
+    const domain = data.profile?.domain || 'portfolio.sebastienmnd.dev';
+    const latestArticleDate = data.articles?.[0]?.date || new Date().toISOString().slice(0, 10);
+    const today = new Date().toISOString().slice(0, 10);
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://${domain}/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://${domain}/thoughts</loc>
+    <lastmod>${latestArticleDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
+`;
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(xml);
+  } catch {
+    res.status(500).type('text/plain').send('Error generating sitemap');
+  }
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
-    storage: getStorageMode(),
     cvAvailable: fs.existsSync(CV_PATH_FR),
     cvEnAvailable: fs.existsSync(CV_PATH_EN)
   });
@@ -94,7 +157,7 @@ app.get('/api/portfolio', async (req, res) => {
       profile: enrichedProfile,
       articles: data.articles,
       meta: {
-        storage: getStorageMode(),
+        ...(isAdmin ? { storage: getStorageMode() } : {}),
         cvAvailable: fs.existsSync(CV_PATH_FR),
         cvEnAvailable: fs.existsSync(CV_PATH_EN),
         githubSource: githubResult.source,
@@ -118,13 +181,14 @@ app.get('/api/github', async (_req, res) => {
   }
 });
 
-app.get('/api/cv', (req, res) => {
-  const isEn = String(req.query.lang || 'fr').toLowerCase() === 'en';
-  const targetPath = isEn && fs.existsSync(CV_PATH_EN) ? CV_PATH_EN : CV_PATH_FR;
+app.get('/api/cv', cvRateLimit, (req, res) => {
+  const rawLang = String(req.query.lang || 'fr').toLowerCase();
+  const safeLang = rawLang === 'en' ? 'en' : 'fr';
+  const targetPath = safeLang === 'en' && fs.existsSync(CV_PATH_EN) ? CV_PATH_EN : CV_PATH_FR;
   if (!fs.existsSync(targetPath)) {
     return res.status(404).json({ error: 'CV PDF introuvable sur le serveur.' });
   }
-  const filename = isEn ? 'Resume_Sebastien_Mande_EN.pdf' : 'CV_Sebastien_Mande_FR.pdf';
+  const filename = safeLang === 'en' ? 'Resume_Sebastien_Mande_EN.pdf' : 'CV_Sebastien_Mande_FR.pdf';
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
   res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
@@ -137,7 +201,7 @@ app.get('/api/auth/me', (req, res) => {
   res.json({
     authenticated: Boolean(username),
     username: username || null,
-    storage: getStorageMode()
+    ...(username ? { storage: getStorageMode() } : {})
   });
 });
 
@@ -276,13 +340,16 @@ if (fs.existsSync(DIST_DIR)) {
   );
   app.use(express.static(DIST_DIR));
 
-  // SPA routing for known client routes; real HTTP 404 for unknown routes
+  // SPA routing for known client routes; real HTTP 404 + noindex for unknown routes
   const KNOWN_ROUTES = new Set(['/', '/thoughts', '/admin']);
   app.use((req, res, next) => {
     if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
     const cleanPath = req.path.replace(/\/+$/, '') || '/';
     if (!KNOWN_ROUTES.has(cleanPath)) {
       res.status(404);
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    } else if (cleanPath === '/admin') {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     }
     res.sendFile(path.join(DIST_DIR, 'index.html'));
   });

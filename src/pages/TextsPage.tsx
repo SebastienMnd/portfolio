@@ -77,7 +77,7 @@ export function TextsPage() {
 
   return (
     <div className="space-y-6">
-      <section className="panel-card has-tab !p-5 sm:!p-6">
+      <section className="panel-card has-tab !p-5 sm:!p-6" aria-labelledby="thoughts-heading">
         <span className="panel-tab" aria-hidden="true">
           thoughts
         </span>
@@ -85,7 +85,7 @@ export function TextsPage() {
         {/* Header harmonized with Home palette & spacing */}
         <div className="pb-5 mb-6 border-b border-dashed border-surface1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-text">
+            <h1 id="thoughts-heading" className="text-2xl sm:text-3xl font-extrabold tracking-tight text-text">
               thoughts
             </h1>
             <p className="text-xs sm:text-sm text-subtext0 font-mono">
@@ -115,6 +115,7 @@ export function TextsPage() {
               <button
                 key={tag}
                 type="button"
+                aria-pressed={activeTag === tag}
                 onClick={() => setActiveTag(activeTag === tag ? null : tag)}
                 className={`text-xs font-mono px-2.5 py-1 rounded-md border transition-colors inline-flex items-center gap-1 cursor-pointer ${
                   activeTag === tag

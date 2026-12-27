@@ -43,6 +43,7 @@ export function ThemeToggle() {
       <button
         type="button"
         onClick={toggleLang}
+        lang={lang === 'fr' ? 'en' : 'fr'}
         aria-label={lang === 'fr' ? 'Switch language to English' : 'Passer la langue en français'}
         data-tooltip={lang === 'fr' ? 'Switch to English' : 'Passer en français'}
         className="h-10 px-3 rounded-lg bg-base-darker/95 border border-surface0 text-peach shadow-md hover:border-peach/60 transition-colors cursor-pointer inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider backdrop-blur-xs"

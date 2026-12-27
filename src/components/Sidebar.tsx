@@ -61,7 +61,11 @@ export function Sidebar({ profile, onNavigate }: SidebarProps) {
         className="group block rounded-full focus-visible:outline-2 focus-visible:outline-peach focus-visible:outline-offset-4"
       >
         <img
-          src={profile.avatarUrl}
+          src={
+            profile.avatarUrl.includes('avatars.githubusercontent.com') && !profile.avatarUrl.includes('s=')
+              ? `${profile.avatarUrl}${profile.avatarUrl.includes('?') ? '&' : '?'}s=288`
+              : profile.avatarUrl
+          }
           alt={lang === 'fr' ? `Avatar de ${profile.name}` : `${profile.name}'s avatar`}
           width={156}
           height={156}
@@ -72,11 +76,10 @@ export function Sidebar({ profile, onNavigate }: SidebarProps) {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 w-full">
         {/* Socials */}
-        <section className="panel-card has-tab side !p-2.5">
-          <span className="panel-tab" aria-hidden="true">
+        <section className="panel-card has-tab side !p-2.5" aria-labelledby="sidebar-socials">
+          <h2 id="sidebar-socials" className="panel-tab">
             {lang === 'fr' ? 'réseaux' : 'socials'}
-          </span>
-          <h2 className="sr-only">{lang === 'fr' ? 'Réseaux sociaux et contact' : 'Social links and contact'}</h2>
+          </h2>
           <ul className="grid grid-cols-3 gap-1">
             <li>
               <a
@@ -120,21 +123,19 @@ export function Sidebar({ profile, onNavigate }: SidebarProps) {
         </section>
 
         {/* Clock */}
-        <section className="panel-card has-tab side">
-          <span className="panel-tab" aria-hidden="true">
+        <section className="panel-card has-tab side" aria-labelledby="sidebar-clock">
+          <h2 id="sidebar-clock" className="panel-tab">
             {lang === 'fr' ? 'horloge' : 'clock'}
-          </span>
-          <h2 className="sr-only">{lang === 'fr' ? 'Heure locale' : 'Local time'}</h2>
+          </h2>
           <p className="font-bold text-lg tabular-nums text-text leading-tight">{timeStr}</p>
           <p className="text-xs text-subtext0 mt-0.5 capitalize">{dateStr}</p>
         </section>
 
         {/* Status */}
-        <section className="panel-card has-tab side">
-          <span className="panel-tab" aria-hidden="true">
+        <section className="panel-card has-tab side" aria-labelledby="sidebar-status">
+          <h2 id="sidebar-status" className="panel-tab">
             {lang === 'fr' ? 'statut' : 'status'}
-          </span>
-          <h2 className="sr-only">{lang === 'fr' ? 'Statut de disponibilité' : 'Availability status'}</h2>
+          </h2>
           <div
             className="flex justify-center items-center absolute -top-2 right-2.5"
             aria-hidden="true"

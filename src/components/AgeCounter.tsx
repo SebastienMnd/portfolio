@@ -14,10 +14,15 @@ export function AgeCounter({ birthIso }: { birthIso: string }) {
   const [age, setAge] = useState<string>(() => computeAge(birthMs));
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      setAge(Math.floor(Math.max(0, Date.now() - birthMs) / MS_IN_YEAR).toString());
+      return;
+    }
+
     let rafId = 0;
     let lastUpdate = 0;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const intervalMs = reduceMotion ? 1000 : 75;
+    const intervalMs = 75;
 
     const tick = (now: number) => {
       if (!document.hidden && now - lastUpdate >= intervalMs) {

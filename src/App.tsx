@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { ThemeToggle } from './components/ThemeToggle';
 import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
-import { AdminPage } from './pages/AdminPage';
 import { HomePage } from './pages/HomePage';
-import { TextsPage } from './pages/TextsPage';
 import type { RouteId } from './types';
+
+const TextsPage = lazy(() =>
+  import('./pages/TextsPage').then((m) => ({ default: m.TextsPage }))
+);
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
 
 function resolveRoute(pathname: string): RouteId | '404' {
   const clean = pathname.replace(/\/+$/, '') || '/';
@@ -36,10 +41,28 @@ function PortfolioShell() {
       admin: `Admin — ${profile.name}`,
       '404': lang === 'fr' ? '404 — Page introuvable' : '404 — Not found'
     };
-    const path = route === 'home' ? '/' : `/${route}`;
     document.title = titles[route];
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
+
+    // Robots meta: noindex on 404 and /admin
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) {
+      robotsMeta.setAttribute(
+        'content',
+        route === '404' || route === 'admin' ? 'noindex, nofollow' : 'index, follow'
+      );
+    }
+
+    // Canonical: remove on 404 and /admin, set exact URL on indexable pages
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (route === '404' || route === 'admin') {
+      canonical?.remove();
+    } else {
+      const path = route === 'home' ? '/' : `/${route}`;
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
       canonical.setAttribute('href', `https://${profile.domain}${path}`);
     }
   }, [route, profile.name, profile.domain, lang]);
@@ -55,6 +78,13 @@ function PortfolioShell() {
 
   return (
     <div className="min-h-screen text-text flex flex-col items-center px-4 sm:px-8">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-peach focus:text-crust focus:font-semibold focus:text-xs"
+      >
+        {lang === 'fr' ? 'Aller au contenu principal' : 'Skip to main content'}
+      </a>
+
       <ThemeToggle />
 
       {/* Top banner header */}
@@ -82,10 +112,30 @@ function PortfolioShell() {
         <div className="lg:col-span-4 flex flex-col min-w-0">
           <Navbar activeRoute={route} onNavigate={navigate} />
 
-          <main className="mt-2 flex-1">
+          <main id="main-content" className="mt-2 flex-1">
             {route === 'home' && <HomePage />}
-            {route === 'thoughts' && <TextsPage />}
-            {route === 'admin' && <AdminPage />}
+            {route === 'thoughts' && (
+              <Suspense
+                fallback={
+                  <p className="font-mono text-xs text-subtext0 py-8 text-center">
+                    {lang === 'fr' ? 'Chargement...' : 'Loading...'}
+                  </p>
+                }
+              >
+                <TextsPage />
+              </Suspense>
+            )}
+            {route === 'admin' && (
+              <Suspense
+                fallback={
+                  <p className="font-mono text-xs text-subtext0 py-8 text-center">
+                    {lang === 'fr' ? 'Chargement...' : 'Loading...'}
+                  </p>
+                }
+              >
+                <AdminPage />
+              </Suspense>
+            )}
             {route === '404' && (
               <section className="panel-card font-mono flex flex-col justify-center items-center py-20 text-center">
                 <h1 className="text-6xl font-extrabold text-peach">404</h1>

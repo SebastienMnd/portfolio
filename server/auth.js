@@ -87,7 +87,7 @@ export function setSessionCookie(res, token) {
     `${SESSION_COOKIE}=${encodeURIComponent(token)}`,
     'Path=/',
     'HttpOnly',
-    'SameSite=Lax',
+    'SameSite=Strict',
     `Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`
   ];
   if (isProd) parts.push('Secure');
@@ -97,7 +97,7 @@ export function setSessionCookie(res, token) {
 export function clearSessionCookie(res) {
   res.setHeader(
     'Set-Cookie',
-    `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`
+    `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0`
   );
 }
 

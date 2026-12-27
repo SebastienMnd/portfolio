@@ -50,14 +50,18 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [authenticated, setAuthenticated] = useState(false);
   const [authUsername, setAuthUsername] = useState<string | null>(null);
 
-  const refreshPortfolio = useCallback(async () => {
+  const refreshPortfolio = useCallback(async (includeAuthCheck = false) => {
     try {
+      const shouldCheckAuth =
+        includeAuthCheck ||
+        (typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/admin');
+
       const [portRes, authRes] = await Promise.all([
         fetch('/api/portfolio', { credentials: 'include' }),
-        fetch('/api/auth/me', { credentials: 'include' })
+        shouldCheckAuth ? fetch('/api/auth/me', { credentials: 'include' }) : Promise.resolve(null)
       ]);
 
-      if (authRes.ok) {
+      if (authRes && authRes.ok) {
         const authData = (await authRes.json()) as {
           authenticated: boolean;
           username: string | null;
@@ -117,7 +121,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       }
       setAuthenticated(true);
       setAuthUsername(data.username || username);
-      await refreshPortfolio();
+      await refreshPortfolio(true);
       return { ok: true };
     } catch {
       return { ok: false, error: 'Impossible de contacter le serveur backend.' };
