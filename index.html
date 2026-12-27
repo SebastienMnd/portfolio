@@ -3,30 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sébastien Mandé — portfolio.sebastienmnd.dev</title>
+    <title>Portfolio - @SébastienMnd</title>
     <meta
       name="description"
-      content="Portfolio de Sébastien Mandé — Développeur web et technicien support informatique (DUT Informatique). Projets GitHub, parcours et articles."
+      content="Portfolio officiel de Sébastien Mandé (Sébastien Mnd / @SebastienMnd) — Développeur web & technicien support informatique en France. Projets GitHub, parcours, CV et articles."
     />
+    <meta name="author" content="Sébastien Mandé" />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b1120" />
     <link rel="canonical" href="https://portfolio.sebastienmnd.dev/" />
+    <link rel="alternate" hreflang="fr" href="https://portfolio.sebastienmnd.dev/" />
+    <link rel="alternate" hreflang="en" href="https://portfolio.sebastienmnd.dev/" />
+    <link rel="alternate" hreflang="x-default" href="https://portfolio.sebastienmnd.dev/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Portfolio - @SébastienMnd" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://portfolio.sebastienmnd.dev/" />
-    <meta property="og:title" content="Sébastien Mandé — Portfolio" />
+    <meta property="og:title" content="Portfolio - @SébastienMnd" />
     <meta
       property="og:description"
-      content="Développeur web & technicien support informatique — Projets React/Next.js et articles."
+      content="Portfolio de Sébastien Mandé (Sébastien Mnd) — Développeur web & technicien support informatique. Projets open-source, CV et articles."
     />
+    <meta property="og:image" content="https://portfolio.sebastienmnd.dev/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portfolio de Sébastien Mandé (@SebastienMnd)" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Sébastien Mandé — Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Portfolio - @SébastienMnd" />
     <meta
       name="twitter:description"
-      content="Développeur web & technicien support informatique — Projets React/Next.js et articles."
+      content="Portfolio de Sébastien Mandé (Sébastien Mnd) — Développeur web & technicien support informatique."
     />
+    <meta name="twitter:image" content="https://portfolio.sebastienmnd.dev/og-preview.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,15 +52,66 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Sébastien Mandé",
-        "alternateName": "SebastienMnd",
-        "url": "https://portfolio.sebastienmnd.dev",
-        "email": "mailto:sebastien.mande@outlook.fr",
-        "jobTitle": "Technicien support technique & Développeur Web",
-        "sameAs": [
-          "https://github.com/SebastienMnd",
-          "https://www.linkedin.com/in/sebastien-mande/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://portfolio.sebastienmnd.dev/#website",
+            "url": "https://portfolio.sebastienmnd.dev/",
+            "name": "Portfolio - @SébastienMnd",
+            "alternateName": ["Sébastien Mandé Portfolio", "Sébastien Mnd"],
+            "inLanguage": ["fr-FR", "en-US"],
+            "publisher": { "@id": "https://portfolio.sebastienmnd.dev/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://portfolio.sebastienmnd.dev/#profilepage",
+            "url": "https://portfolio.sebastienmnd.dev/",
+            "name": "Portfolio - @SébastienMnd",
+            "mainEntity": { "@id": "https://portfolio.sebastienmnd.dev/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://portfolio.sebastienmnd.dev/#person",
+            "name": "Sébastien Mandé",
+            "givenName": "Sébastien",
+            "familyName": "Mandé",
+            "alternateName": [
+              "Sébastien Mande",
+              "Sebastien Mande",
+              "Sébastien Mnd",
+              "SebastienMnd",
+              "@SébastienMnd"
+            ],
+            "url": "https://portfolio.sebastienmnd.dev/",
+            "image": "https://avatars.githubusercontent.com/u/102550009?v=4&s=288",
+            "email": "mailto:sebastien.mande@outlook.fr",
+            "jobTitle": "Développeur web & technicien support informatique",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Saint-Perreux",
+              "addressCountry": "FR"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "IUT Le Havre — DUT Informatique"
+            },
+            "knowsAbout": [
+              "Développement web",
+              "React",
+              "Next.js",
+              "TypeScript",
+              "JavaScript",
+              "Tailwind CSS",
+              "Node.js",
+              "PostgreSQL",
+              "C++",
+              "Support technique informatique"
+            ],
+            "sameAs": [
+              "https://github.com/SebastienMnd",
+              "https://www.linkedin.com/in/sebastien-mande/"
+            ]
+          }
         ]
       }
     </script>
@@ -57,6 +121,13 @@
   </head>
   <body class="bg-base text-text antialiased">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:720px;margin:2rem auto;padding:1rem;font-family:sans-serif;color:#e2e8f6;">
+        <h1>Sébastien Mandé (@SébastienMnd) — Portfolio</h1>
+        <p>Développeur web &amp; technicien support informatique (DUT Informatique, Saint-Perreux, France).</p>
+        <p>Projets open-source sur <a href="https://github.com/SebastienMnd">GitHub (@SebastienMnd)</a> et profil <a href="https://www.linkedin.com/in/sebastien-mande/">LinkedIn</a>.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -36,9 +36,9 @@ function PortfolioShell() {
 
   useEffect(() => {
     const titles: Record<RouteId | '404', string> = {
-      home: `${profile.name} — ${profile.domain}`,
-      thoughts: `Thoughts — ${profile.name}`,
-      admin: `Admin — ${profile.name}`,
+      home: 'Portfolio - @SébastienMnd',
+      thoughts: 'Thoughts - @SébastienMnd',
+      admin: 'Admin - @SébastienMnd',
       '404': lang === 'fr' ? '404 — Page introuvable' : '404 — Not found'
     };
     document.title = titles[route];
