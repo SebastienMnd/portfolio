@@ -75,6 +75,15 @@ export function Sidebar({ profile, onNavigate }: SidebarProps) {
       </a>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 w-full">
+        {/* Clock */}
+        <section className="panel-card has-tab side" aria-labelledby="sidebar-clock">
+          <h2 id="sidebar-clock" className="panel-tab">
+            {lang === 'fr' ? 'horloge' : 'clock'}
+          </h2>
+          <p className="font-bold text-lg tabular-nums text-text leading-tight">{timeStr}</p>
+          <p className="text-xs text-subtext0 mt-0.5 capitalize">{dateStr}</p>
+        </section>
+
         {/* Socials */}
         <section className="panel-card has-tab side !p-2.5" aria-labelledby="sidebar-socials">
           <h2 id="sidebar-socials" className="panel-tab">
@@ -120,15 +129,6 @@ export function Sidebar({ profile, onNavigate }: SidebarProps) {
               </a>
             </li>
           </ul>
-        </section>
-
-        {/* Clock */}
-        <section className="panel-card has-tab side" aria-labelledby="sidebar-clock">
-          <h2 id="sidebar-clock" className="panel-tab">
-            {lang === 'fr' ? 'horloge' : 'clock'}
-          </h2>
-          <p className="font-bold text-lg tabular-nums text-text leading-tight">{timeStr}</p>
-          <p className="text-xs text-subtext0 mt-0.5 capitalize">{dateStr}</p>
         </section>
 
         {/* Status */}
